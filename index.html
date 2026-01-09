@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List - Alissya</title>
+
+    <!-- CSS External -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Tailwind CSS and Lucide Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="todo-card w-full max-w-2xl p-8 rounded-xl shadow-2xl border border-[#343a46]">
+        
+        <!-- Header Content -->
+        <header>
+            <h1 class="text-white font-bold text-4xl text-center mb-8">Todo List</h1>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Form Section -->
+            <section class="flex gap-2 mb-6 items-center">
+                <form class="flex gap-2 flex-[2]">
+                    <!-- Todo Input -->
+                    <input class="input-field w-full" type="text" id="todo-input" placeholder="Add a todo...">
+
+                    <!-- Date Input -->
+                    <input id="todo-date" type="date" class="input-field flex-1">
+                </form>
+
+                <!-- Update Todo Button -->
+                <button onclick="addOrUpdateTodo()" id="submit-btn" class="btn-primary w-12 h-12 rounded-lg flex items-center justify-center" type="button">
+                    <i data-lucide="plus" class="w-6 h-6"></i>
+                </button>
+            </section>
+
+            <!-- Filter Options -->
+            <section class="flex justify-between items-center mb-6">
+                <select id="filter-dropdown" onchange="filterTasks(this.value)" class="dropdown-select">
+                    <option value="ALL">ALL</option>
+                    <option value="PENDING">PENDING</option>
+                    <option value="DONE">DONE</option>
+                </select>
+
+                <!-- Delete All Button -->
+                <button onclick="removeAllTodo()" class="btn-danger px-4 py-2 uppercase tracking-wider">
+                    DELETE ALL
+                </button>
+            </section>
+
+            <!-- To do List Table -->
+            <section class="table-wrapper">
+                <table class="w-full">
+                    <thead class="text-gray-100">
+                        <tr class="bg-[#0d1117]">
+                            <th class="p-4 text-left pl-10">TASK</th>
+                            <th class="p-4 text-center">DUE DATE</th>
+                            <th class="p-4 text-center">STATUS</th>
+                            <th class="p-4 text-center">ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="todo-list">
+                        </tbody>
+                </table>
+            </section>
+        </main>
+
+        <!-- Footer Content -->
+        <footer>
+            <p class="text-center text-gray-100 text-[10px] tracking-widest uppercase mt-8">© 2026 ALISSYA'S TODO LIST</p>
+        </footer>
+
+    </div>
+
+    <!-- JS External -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>
